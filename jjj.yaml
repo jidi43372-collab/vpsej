@@ -1,0 +1,21 @@
+name: VPS-TMUX
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup
+        run: |
+          sudo apt update
+          sudo apt install -y tmux
+
+      - name: Start tmux session
+        run: |
+          tmux new -d -s vps "bash"
+          tmux send-keys -t vps "echo 'session attiva'; sleep 21600" C-m
+
+      - name: Attach (log)
+        run: |
+          tmux attach -t vps
